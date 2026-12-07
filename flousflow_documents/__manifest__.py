@@ -1,13 +1,13 @@
 {
     "name": "Flous Flow Documents",
-    "version": "19.0.1.1.2",
+    "version": "20.0.1.0.0",
     "category": "Productivity/Documents",
-    "summary": "Folders, files and URLs with granular permissions, sharing, favorites, trash and portal — for Odoo 19 Community",
+    "summary": "Folders, files and URLs with granular permissions, sharing, favorites, trash and portal — for Odoo 20 Community",
     "description": """
 Flous Flow Documents
 ====================
 
-A standalone document management module for Odoo 19 Community, functionally
+A standalone document management module for Odoo 20 Community, functionally
 equivalent to the Enterprise Documents app (built as an original
 implementation, not a copy of proprietary code).
 
@@ -38,8 +38,8 @@ Features:
         "portal",
     ],
     "data": [
-        "security/security.xml",
-        "security/ir.model.access.csv",
+        "security/security20.xml",
+        "security/ir.access.csv",
         "data/folders.xml",
         "data/cron.xml",
         "views/document_views.xml",

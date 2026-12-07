@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Post-install hook: install Arabic translations directly via JSONB.
 
-Odoo 19 stores translations in JSONB columns (there is no ir.translation
+Odoo 20 stores translations in JSONB columns (there is no ir.translation
 table): field labels live in ir_model_fields.field_description, view strings
 in ir_ui_view.arch_db, menu names in ir_ui_menu.name and selection values in
 ir_model_fields_selection.name. This hook merges ar_001 into those columns so

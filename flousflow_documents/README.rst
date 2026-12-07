@@ -4,7 +4,7 @@
 Flous Flow Documents
 ====================
 
-Standalone **document management** for **Odoo 19 Community** — functionally
+Standalone **document management** for **Odoo 20 Community** — functionally
 equivalent to the Enterprise *Documents* app, built as an original
 implementation (no proprietary code copied). Folders, files, URLs, tags,
 granular permissions, sharing, favorites, lock/unlock, email aliases and a

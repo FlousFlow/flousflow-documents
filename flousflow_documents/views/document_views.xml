@@ -295,7 +295,7 @@
                                     <div class="o_kanban_record_body text-truncate">
                                         <span class="text-muted">
                                             <t t-if="record.type.raw_value === 'binary' and record.file_size.raw_value">
-                                                <t t-esc="record.file_size.raw_value"/> bytes
+                                                <field name="file_size"/> bytes
                                             </t>
                                             <t t-elif="record.res_name.raw_value">
                                                 <field name="res_name"/>

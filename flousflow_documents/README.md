@@ -1,6 +1,6 @@
 # Flous Flow Documents
 
-Standalone **document management** module for **Odoo 19 Community**, functionally
+Standalone **document management** module for **Odoo 20 Community**, functionally
 equivalent to the Enterprise *Documents* app (built as an original
 implementation — no proprietary code copied).
 
@@ -50,7 +50,7 @@ implementation — no proprietary code copied).
   other types show a file-type icon.
 - List view available via the view switcher (kanban / list / activities).
 - No custom OWL client action is used anymore — everything is native Odoo
-  (removed in 19.0.1.1.0).
+  (removed in 20.0.1.0.0).
 
 ### M4 — Lock, email alias, portal
 - **Lock / Unlock** (checkout) — `action_lock` / `action_unlock` on documents,
@@ -93,7 +93,7 @@ token-protected downloads. Full test suite: **38/38 passing**.
 ### Arabic translation (i18n)
 The module ships with a full **Arabic (ar_001)** translation applied on
 install via a post-init hook (`hooks.py` → `_install_arabic_translations`),
-following the Odoo 19 JSONB translation pattern (source stays English, Arabic
+following the Odoo 20 JSONB translation pattern (source stays English, Arabic
 is merged into the JSONB columns — there is no `ir.translation` table in 19):
 - **Fields** — `ir_model_fields.field_description` (119 labels).
 - **Views** — `ir_ui_view.arch_db` (17 views: `string=`, `placeholder=` and
@@ -125,7 +125,7 @@ same function can be invoked through the Odoo shell (see hooks docstring).
 ## Security
 
 - Groups: **Documents / User** → **Administrator** → **System Administrator**
-  (`res.groups.privilege` based, Odoo 19 style).
+  (`res.groups.privilege` based, Odoo 20 style).
 - Record rules all rely on the computed `user_permission` field (non-stored,
   with a `search` helper) — the same architecture as Enterprise.
 

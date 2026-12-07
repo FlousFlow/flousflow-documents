@@ -76,18 +76,20 @@ class FlousflowDocumentOperation(models.TransientModel):
                 attachment = document.attachment_id
                 new_attachment = self.env['ir.attachment'].create({
                     'name': attachment.name,
-                    'datas': attachment.datas,
+                    'raw': attachment.raw,
                     'mimetype': attachment.mimetype,
                     'type': 'binary',
                     'res_model': 'flousflow.document',
                 })
                 document.copy({
+                    'name': document.name,
                     'folder_id': self.destination_folder_id.id,
                     'owner_id': self.env.uid,
                     'attachment_id': new_attachment.id,
                 })
             else:  # url
                 document.copy({
+                    'name': document.name,
                     'folder_id': self.destination_folder_id.id,
                     'owner_id': self.env.uid,
                 })

@@ -7,6 +7,7 @@ a computed `user_permission` field (edit/view/none) drives global record
 rules, with owner override and per-partner sharing.
 """
 
+import base64
 import mimetypes
 from datetime import timedelta
 
@@ -60,7 +61,7 @@ class FlousflowDocument(models.Model):
         'ir.attachment', string='Attachment', ondelete='restrict', copy=False,
     )
     datas = fields.Binary(
-        related='attachment_id.datas', string='File Content', readonly=False,
+        related='attachment_id.raw', string='File Content', readonly=False,
     )
     mimetype = fields.Char(related='attachment_id.mimetype', string='Mime Type', readonly=True)
     file_size = fields.Integer(related='attachment_id.file_size', string='File Size', readonly=True)
@@ -195,7 +196,7 @@ class FlousflowDocument(models.Model):
 
     @api.depends('access_token')
     def _compute_access_url(self):
-        base_url = self.env['ir.config_parameter'].sudo().get_param('web.base.url', '')
+        base_url = self.env['ir.config_parameter'].sudo().get_str('web.base.url', '')
         for doc in self:
             doc.access_url = False
             if doc.access_token and doc.type != 'folder':
@@ -208,10 +209,10 @@ class FlousflowDocument(models.Model):
             if doc.type == 'binary' and doc.attachment_id and doc.mimetype \
                     and doc.mimetype.startswith('image/'):
                 try:
-                    datas = doc.attachment_id.with_context(bin_size=False).datas
-                    if datas:
+                    raw = doc.attachment_id.with_context(bin_size=False).raw
+                    if raw:
                         doc.preview_src = 'data:%s;base64,%s' % (
-                            doc.mimetype, datas.decode('ascii'))
+                            doc.mimetype, base64.b64encode(bytes(raw)).decode('ascii'))
                 except Exception:
                     doc.preview_src = False
 
@@ -577,7 +578,7 @@ class FlousflowDocument(models.Model):
                     mimetype = mimetypes.guess_type(filename)[0] or 'application/octet-stream'
                     attach_vals = {
                         'name': filename,
-                        'datas': datas,
+                        'raw': base64.b64decode(datas),
                         'mimetype': mimetype,
                         'type': 'binary',
                         'res_model': self._name,
@@ -611,7 +612,7 @@ class FlousflowDocument(models.Model):
                 mimetype = mimetypes.guess_type(filename)[0] or 'application/octet-stream'
                 attachment = self.env['ir.attachment'].create({
                     'name': filename,
-                    'datas': datas,
+                    'raw': base64.b64decode(datas),
                     'mimetype': mimetype,
                     'type': 'binary',
                     'res_model': self._name,
@@ -691,7 +692,7 @@ class FlousflowDocument(models.Model):
         self.ensure_one()
         if not self.access_token or self.access_via_link == 'none':
             return False
-        base_url = self.env['ir.config_parameter'].sudo().get_param('web.base.url', '')
+        base_url = self.env['ir.config_parameter'].sudo().get_str('web.base.url', '')
         return f'{base_url}/flousflow/documents/{self.id}?access_token={self.access_token}'
 
     def action_share(self):
@@ -786,8 +787,8 @@ class FlousflowDocument(models.Model):
     # ------------------------------------------------------------------
     def action_move_to_trash(self):
         """Move the document (and its sub-folders content) to the trash."""
-        delay = int(self.env['ir.config_parameter'].sudo().get_param(
-            'flousflow_documents_deletion_delay', '30'))
+        delay = self.env['ir.config_parameter'].sudo().get_int(
+            'flousflow_documents_deletion_delay', 30)
         now = fields.Datetime.now()
         for doc in self:
             if doc.trashed:
